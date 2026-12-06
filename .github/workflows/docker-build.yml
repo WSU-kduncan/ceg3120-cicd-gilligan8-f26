@@ -26,4 +26,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: blockofcheese/my-apache2:v1
+          tags: blockofcheese/cicd-apache:latest
