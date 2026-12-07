@@ -2,7 +2,7 @@ name: Build and Push Docker Image
 
 on:
   push:
-    
+
     tags:
       - 'v*.*.*'
 
@@ -19,7 +19,7 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: |
-            name/app
+            ${{ secrets.DOCKER_USERNAME }}/cicd-apache
           tags: |
             type=semver,pattern={{major}}
             type=semver,pattern={{major}}.{{minor}}
