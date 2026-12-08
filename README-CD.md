@@ -9,7 +9,7 @@ AWS to host and serve out web applicaion
 
 This is a diagram of what the project builds 
 
-[alt](images/Diagram.png)
+![alt](images/Diagram.png)
 
 ### What i havent completed
 
@@ -221,35 +221,35 @@ IF you look in the logs of webhook it should deny or not accept this request
 
 ## Testing and Proof
 
-1. [alt](images/Secure-Groups.png)
+1. ![alt](images/Secure-Groups.png)
 
 This proves that my security groups are made and every ip that github webhooks uses in in there.
 
-2. [alt](images/docker-no-sudo.png)
+2. ![alt](images/docker-no-sudo.png)
 
 This proves that i do not need sudo to run docker commands. As the user is in the docker group.
 
-3. [alt](images/docker-ps-2.png) [alt](images/webpage.png)
+3. ![alt](images/docker-ps-2.png) ![alt](images/webpage.png)
 
 This proves that the docker image is tied to port 80 of the server and that it is diplayingthe web application
 
-4. [alt](images/docker-ps.png)
+4. ![](images/docker-ps.png)
 
 This proves that refresh script is working and that it deletes and creates a new docker container when run.
 
-5. [alt](images/restart-policy.png) [alt](images/docker-restart.png)
+5. ![alt](images/restart-policy.png) ![alt](images/docker-restart.png)
 
 This proves that the restart policy is on and that it restarts when the server is rebooted
 
-6. [alt](images/webhook-log.png)
+6. ![alt](images/webhook-log.png)
 
 This proves that the webhook file was read and loaded andthat the hook is avaliable. 
 
-7. [alt](images/webhook restart.png)
+7. ![alt](images/webhook restart.png)
 
 This proves that the serivce is active and restarts when the server reboots
 
-8.  [alt](images/payload.png) [alt](images/log.png)
+8.  ![alt](images/payload.png) ![alt](images/log.png)
 
 This proves that a payload was deleivered and the log that shows it being proccesed.
 
