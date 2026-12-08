@@ -101,6 +101,17 @@ You should get the version of webhook you have installed
 
 Summery of the hook.json file
 
+1. `execute-command` tells it what script file to run
+2. `command-working-directory` Tells what directory to work from
+3. `response message` test that is returning the the sender when the hook goes off.
+4. `trigger-rule` 3 rules that must pass for script to run
+
+Trigger Rules
+
+1. HMAC Signature Check. 
+2. Action equals Completed. The `workflow_run` events fire at several stages. We only want the last one.
+3. `workflow_run.conclusion` equals success. Prevents a failed build from triggering deloyment. 
+
 
 
 
