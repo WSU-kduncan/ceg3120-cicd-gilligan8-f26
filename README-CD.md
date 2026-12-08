@@ -75,3 +75,16 @@ sudo docker run -d -p 80:80 blockofcheese/cicd-apache:latest
 In order to verfy if this is serving the web application you can find your public ip of the instance and connect to that ip from your home at port 80. 
 
 ### Bash script
+
+Here is a link to my refresh script [Bash Script](refresh.sh)
+
+what this script does
+1. First it will stop a running container
+2. Next it will remove that container
+3. Then it will pull a docker hub image
+4. Next it will run a docker container from the image pulled. It will name the container `web` to simplify the previous commands. It will run in a detached state. It will keep running unless stoped. And it is attached the container port 80 to the servers port 80
+
+You can verify if this container has run by running the script and comparing the container IDs by using `docker ps ` before and after running the script
+
+## Listener
+
