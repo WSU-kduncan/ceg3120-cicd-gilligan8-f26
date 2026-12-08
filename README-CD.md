@@ -88,7 +88,7 @@ You can verify if this container has run by running the script and comparing the
 
 ## Listener
 
-In orde to install Adnanh's Webhook you can run this.
+In order to install Adnanh's Webhook you can run this.
 ```
 sudo apt-get install webhook
 ```
@@ -98,4 +98,33 @@ And to see if it installed you can run.
 webhook -version
 ```
 You should get the version of webhook you have installed
+
+Summery of the hook.json file
+
+
+
+
+### Webhook service file
+
+1. The After= and Wants= tells it to start after neworking and docker are up
+2. The User=ubuntu runs it ass your user. The ubuntu user has deocker group so no need for sudo
+3. The ExecStart=  points to my hook.json file and 
+4. The Restart=always and RestartSec=3 Will restart 3 seconds after a crash
+5. The WantedBy=multi-user.target Makes it start on boot
+
+To enable and start the service you you can use these commands.
+```
+sudo cp webhook.service /etc/systemd/system/webhook.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now webhook
+```
+The cp will move the webhooks.service file to its proper location
+THe `daemon-reload` will make systemd reread the files
+The `systemctl enable --now`  will make it restart at book and will start it now.
+
+In order to verify the webhook service is working you can run this command to watch the logs.
+```
+journalctl -u webhook -f
+```
+After you run this command trigger the hook with a curl or github
 
