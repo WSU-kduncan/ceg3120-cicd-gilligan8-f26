@@ -1,3 +1,38 @@
+
+## GOAL
+
+THe goal of this project is to create a continaus deployemnt of a web applicaion. 
+
+The tools used are Github to track and manage the code. Github Actions to build and push a image to dockerhub whenever a tag is pushed. Github Webhooks to tell AWS server to repull and recreate a container.
+DockerHub to store the image of our application
+AWS to host and serve out web applicaion
+
+This is a diagram of what the project builds 
+
+[alt](images/Diagram.png)
+
+### What i havent completed
+
+When a image is pulled. Ive had this issue on my local as well. I need to pull twice and rebuild twice to get the updated/latest image. Maybe need to wait a bit longer. 
+
+
+
+
+### Resources
+
+
+[Webhook Rules](https://github.com/adnanh/webhook/blob/master/docs/Hook-Rules.md) Understanding how the rules work
+
+[GitHub IPs](https://api.github.com/meta) To find what ips GitHub used for hooks
+
+[adnanh's Webhooks](https://github.com/adnanh/webhook) For findout general knowlage of how webhooks works.
+
+
+
+
+
+
+
 ## AWS Script
 
 ### AWS Config
@@ -100,6 +135,7 @@ webhook -version
 You should get the version of webhook you have installed
 
 Summery of the hook.json file
+The ID of the hook is `redeploy`
 
 1. `execute-command` tells it what script file to run
 2. `command-working-directory` Tells what directory to work from
@@ -113,6 +149,22 @@ Trigger Rules
 3. `workflow_run.conclusion` equals success. Prevents a failed build from triggering deloyment. 
 
 
+To verify the file was loaded
+
+To verify the file was loaded i use this command
+```
+webhook -hooks /home/ubuntu/hook.json -verbose
+```
+
+If it shows this
+```
+found 1 hook(s) in file
+  loaded: redeploy
+serving hooks on http://0.0.0.0:9000/hooks/{id}
+```
+This shows that it loaded the hook.json file.
+
+[hook.json file](deployment/hook.json)
 
 
 ### Webhook service file
@@ -138,4 +190,69 @@ In order to verify the webhook service is working you can run this command to wa
 journalctl -u webhook -f
 ```
 After you run this command trigger the hook with a curl or github
+
+
+[webhook.service](deployment/webhook.service)
+
+
+## How to set up GitHub Webhook
+
+in the repository i opened Settings > Webhooks > Add Webhook
+
+- For `Payload URL` I put `http://54.84.63.205:9000/hooks/redeploy`
+- For `Content Type` I put `application/json`
+- For `Secret` I put my secret
+- For `Events` I deselected `push` and selected `WorkFlow Runs`
+I chose `WorkFlow Runs` over `Push` because `Push` will run when a commit is pushed and that will casue it to pull the image before it is build and pushed as latest
+
+You can verify a succesful payload deivery by looking at the WebHook log or the recent deliveries in the webhook section of github settings.
+
+You can vailidate your webhook only triggers when request are coming from github by sending request that dont satisft the rules like this one
+```
+curl -i -X POST http://54.84.63.205:9000/hooks/redeploy -d '{}'
+```
+IF you look in the logs of webhook it should deny or not accept this request
+
+
+### GitHub Webhooks vs Docker Webhooks
+
+
+
+
+## Testing and Proof
+
+1. [alt](images/Secure-Groups.png)
+
+This proves that my security groups are made and every ip that github webhooks uses in in there.
+
+2. [alt](images/docker-no-sudo.png)
+
+This proves that i do not need sudo to run docker commands. As the user is in the docker group.
+
+3. [alt](images/docker-ps-2.png) [alt](images/webpage.png)
+
+This proves that the docker image is tied to port 80 of the server and that it is diplayingthe web application
+
+4. [alt](images/docker-ps.png)
+
+This proves that refresh script is working and that it deletes and creates a new docker container when run.
+
+5. [alt](images/restart-policy.png) [alt](images/docker-restart.png)
+
+This proves that the restart policy is on and that it restarts when the server is rebooted
+
+6. [alt](images/webhook-log.png)
+
+This proves that the webhook file was read and loaded andthat the hook is avaliable. 
+
+7. [alt](images/webhook restart.png)
+
+This proves that the serivce is active and restarts when the server reboots
+
+8.  [alt](images/payload.png) [alt](images/log.png)
+
+This proves that a payload was deleivered and the log that shows it being proccesed.
+
+
+
 
