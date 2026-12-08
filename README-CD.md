@@ -88,3 +88,14 @@ You can verify if this container has run by running the script and comparing the
 
 ## Listener
 
+In orde to install Adnanh's Webhook you can run this.
+```
+sudo apt-get install webhook
+```
+
+And to see if it installed you can run.
+```
+webhook -version
+```
+You should get the version of webhook you have installed
+
