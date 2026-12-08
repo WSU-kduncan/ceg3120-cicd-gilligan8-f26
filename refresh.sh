@@ -1,3 +1,4 @@
+#!/bin/bash
 docker stop web
 docker rm web
 docker pull blockofcheese/cicd-apache:latest
